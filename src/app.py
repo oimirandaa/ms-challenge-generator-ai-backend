@@ -1,0 +1,17 @@
+import os
+
+from clerk_backend_api import Clerk
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+clerk_sdk = Clerk(bearer_auth=os.getenv("CLERK_SECRET_KEY"))
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
